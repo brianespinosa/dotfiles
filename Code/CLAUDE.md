@@ -6,14 +6,14 @@ Not a git repository. Each org directory has its own `CLAUDE.md` with org-specif
 
 **direnv** + **gh CLI** select the GitHub account per directory. No credentials are hardcoded.
 
-| Directory         | Contents                                                        | GitHub account             | `.envrc`                                          |
-| ----------------- | --------------------------------------------------------------- | -------------------------- | ------------------------------------------------- |
-| `@momentive_emu/` | SurveyMonkey internal/private repos (EMU), in `@mntv-*/` orgs   | `bespinosa_mntv` (work)    | Own `.envrc` sets the work account                |
-| `@SurveyMonkey/`  | SurveyMonkey open source repos (public org)                     | `brianespinosa` (personal) | `source_up` from root, adds non-GitHub vars only  |
-| `@sm-incubator/`  | SurveyMonkey incubator repos (public org, not in the EMU)       | `brianespinosa` (personal) | `source_up` from root, adds non-GitHub vars only  |
-| `@bje/@*/`        | `bje` enterprise orgs (not an EMU). See `@bje/CLAUDE.md`        | `brianespinosa` (personal) | Inherits root                                     |
-| `@brianespinosa/` | Personal user repos; long term, forks only                      | `brianespinosa` (personal) | Inherits root                                     |
-| Everything else   |                                                                 | `brianespinosa` (personal) | Inherits root                                     |
+| Directory                               | Contents                                                                      | GitHub account             | `.envrc`                                         |
+| --------------------------------------- | ----------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------ |
+| `@momentive_emu/`                       | SurveyMonkey internal/private repos (EMU), in `@mntv-*/` orgs                 | `bespinosa_mntv` (work)    | Own `.envrc` sets the work account               |
+| `@SurveyMonkey/`                        | SurveyMonkey open source repos (standalone org, no enterprise)                | `brianespinosa` (personal) | `source_up` from root, adds non-GitHub vars only |
+| `@surveymonkey-external/@sm-incubator/` | SurveyMonkey incubator repos (`surveymonkey-external` enterprise, not an EMU) | `brianespinosa` (personal) | `source_up` from root, adds non-GitHub vars only |
+| `@bje/@*/`                              | `bje` enterprise orgs (not an EMU). See `@bje/CLAUDE.md`                      | `brianespinosa` (personal) | Inherits root                                    |
+| `@brianespinosa/`                       | Personal user repos; long term, forks only                                    | `brianespinosa` (personal) | Inherits root                                    |
+| Everything else                         |                                                                               | `brianespinosa` (personal) | Inherits root                                    |
 
 ## direnv variables
 
@@ -58,8 +58,9 @@ switching registries (`--registry`, editing an npmrc) or deleting a lockfile.
 ## Cloning and new directories
 
 - Clone into the directory matching the repo's org: `@momentive_emu/@<org>/<repo>`,
-  `@bje/@<org-login>/<repo>`, `@SurveyMonkey/<repo>`, `@sm-incubator/<repo>`. Credentials are
-  inherited automatically.
+  `@bje/@<org-login>/<repo>`, `@surveymonkey-external/@<org-login>/<repo>`,
+  `@SurveyMonkey/<repo>`. Credentials are inherited automatically.
 - Org directories use the `@` prefix and match the GitHub org login exactly.
-- A new `bje` org gets a `@bje/@<org-login>/` directory even if it has no repos yet.
+- Enterprise orgs nest under a directory named for the enterprise slug (`@bje/`,
+  `@surveymonkey-external/`). A new org in one gets an `@<enterprise>/@<org-login>/` directory even if it has no repos yet.
 - Forks stay under `@brianespinosa/`; they do not move into `@bje`.
